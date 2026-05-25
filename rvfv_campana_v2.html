@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RVFV · Éxitos España · Campaña</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4f0;
+    --surface: #ffffff;
+    --surface2: #ede9e3;
+    --border: #ddd8cf;
+    --accent: #6b5c45;
+    --accent2: #c0392b;
+    --accent3: #2980b9;
+    --text: #1c1917;
+    --muted: #8a8078;
+    --green: #16a34a;
+    --red: #dc2626;
+    --yellow: #d97706;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(247,244,240,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+  }
+
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 48px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(107,92,69,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(107,92,69,0.03) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 112px);
+    line-height: 0.9;
+    font-weight: 400;
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    position: relative;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero-stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* PROGRESS STRIP */
+  .progress-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .progress-bar-wrap {
+    width: 140px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .progress-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* SECTION */
+  section {
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 56px;
+  }
+
+  .section-header {
+    padding: 48px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .section-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    background: rgba(107,92,69,0.06);
+    border: 1px solid rgba(107,92,69,0.2);
+    padding: 6px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 8px;
+  }
+
+  /* CAMPAIGN CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--bg);
+    padding: 32px;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .card:hover { background: var(--surface2); }
+
+  .card-platform {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .platform-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .platform-icon.google { background: rgba(66,133,244,0.15); color: #4285f4; }
+  .platform-icon.youtube { background: rgba(255,0,0,0.12); color: #ff4444; }
+  .platform-icon.meta { background: rgba(24,119,242,0.15); color: #1877f2; }
+  .platform-icon.spotify { background: rgba(30,215,96,0.12); color: #1ed760; }
+  .platform-icon.tiktok { background: rgba(0,0,0,0.07); color: #1c1917; }
+
+  .platform-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-detail {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .card-budget {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .card-budget-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* TERRITORY TAGS */
+  .territories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .territory {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* ACTION BUTTONS */
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+    text-transform: uppercase;
+  }
+
+  .btn-approve {
+    background: rgba(217,119,6,0.1);
+    color: var(--yellow);
+    border: 1px solid rgba(217,119,6,0.3);
+  }
+
+  .btn-approve:hover {
+    background: rgba(217,119,6,0.18);
+  }
+
+  .btn-approve.active {
+    background: rgba(22,163,74,0.1);
+    color: var(--green);
+    border: 1px solid rgba(22,163,74,0.35);
+  }
+
+  .btn-approve.rejected {
+    background: rgba(220,38,38,0.08);
+    color: var(--red);
+    border: 1px solid rgba(220,38,38,0.3);
+  }
+
+  .btn-done {
+    background: rgba(107,92,69,0.06);
+    color: var(--accent);
+    border: 1px solid rgba(107,92,69,0.2);
+  }
+
+  .btn-done:hover {
+    background: rgba(107,92,69,0.14);
+  }
+
+  .btn-done.active {
+    background: rgba(107,92,69,0.1);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+
+  .btn-reject {
+    background: rgba(220,38,38,0.06);
+    color: var(--red);
+    border: 1px solid rgba(220,38,38,0.2);
+  }
+
+  .btn-reject:hover { background: rgba(220,38,38,0.12); }
+
+  /* STATUS BADGE */
+  .status-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+
+  .status-badge.pending {
+    background: rgba(217,119,6,0.08);
+    color: var(--yellow);
+    border: 1px solid rgba(217,119,6,0.2);
+  }
+
+  .status-badge.approved {
+    background: rgba(22,163,74,0.08);
+    color: var(--green);
+    border: 1px solid rgba(22,163,74,0.28);
+  }
+
+  .status-badge.rejected {
+    background: rgba(220,38,38,0.07);
+    color: var(--red);
+    border: 1px solid rgba(220,38,38,0.2);
+  }
+
+  .status-badge.done {
+    background: rgba(107,92,69,0.07);
+    color: var(--accent);
+    border: 1px solid rgba(107,92,69,0.25);
+  }
+
+  /* NOTA BOX */
+  .nota {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 24px 48px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .nota strong { color: var(--text); font-weight: 600; }
+
+  /* PHASE 2 HEADER */
+  .phase-divider {
+    background: var(--surface);
+    padding: 28px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .phase-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    background: rgba(255,77,109,0.1);
+    border: 1px solid rgba(255,77,109,0.2);
+    padding: 6px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .phase-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .phase-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* TIKTOK */
+  .tiktok-box {
+    padding: 40px 48px;
+  }
+
+  .tiktok-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .tiktok-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+  }
+
+  .tiktok-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .tiktok-block p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .tiktok-check {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tiktok-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .tiktok-item:hover { border-color: rgba(255,255,255,0.15); }
+
+  .tiktok-item.done {
+    opacity: 0.5;
+    border-color: rgba(107,92,69,0.2);
+  }
+
+  .tiktok-item-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+
+  .tiktok-item.done .tiktok-item-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tiktok-item-check svg { display: none; }
+  .tiktok-item.done .tiktok-item-check svg { display: block; }
+
+  .tiktok-item-label {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .tiktok-item.done .tiktok-item-label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 24px 48px; }
+    .section-header { padding: 32px 24px 24px; }
+    .nota { margin: 16px 24px; }
+    .tiktok-box { padding: 32px 24px; }
+    .tiktok-content { grid-template-columns: 1fr; }
+    .phase-divider { padding: 20px 24px; }
+    .progress-strip { padding: 16px 24px; gap: 24px; flex-wrap: wrap; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+
+  /* DISTRIBUTION CHECKLIST */
+  .dist-checklist {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .dist-checklist-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dist-checklist-title span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  .dist-deadline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: auto;
+    white-space: nowrap;
+    position: static;
+  }
+
+  .dist-deadline.urgent {
+    background: rgba(220,38,38,0.08);
+    color: var(--red);
+    border: 1px solid rgba(220,38,38,0.2);
+  }
+
+  .dist-deadline.normal {
+    background: rgba(107,92,69,0.06);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .dist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .dist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .dist-item:hover { border-color: rgba(107,92,69,0.3); background: var(--surface2); }
+
+  .dist-item.checked {
+    opacity: 0.6;
+    border-color: rgba(22,163,74,0.25);
+    background: rgba(22,163,74,0.04);
+  }
+
+  .dist-check-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .dist-item.checked .dist-check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .dist-check-box svg { display: none; }
+  .dist-item.checked .dist-check-box svg { display: block; }
+
+  .dist-item-text {
+    font-size: 12px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .dist-item.checked .dist-item-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+
+  /* TIMELINE */
+  .timeline-strip {
+    display: flex;
+    align-items: flex-start;
+    padding: 48px;
+    gap: 0;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .timeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 140px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    right: -50%;
+    height: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item:last-child::before { display: none; }
+
+  .timeline-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    z-index: 1;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .timeline-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .timeline-content {
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .timeline-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* TRACKLIST */
+  .tracklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin: 0 48px 48px;
+  }
+
+  .track-item {
+    background: var(--bg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.15s;
+  }
+
+  .track-item:hover { background: var(--surface2); }
+
+  .track-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .track-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .track-tag {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .track-tag.adelanto {
+    background: rgba(107,92,69,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(107,92,69,0.2);
+  }
+
+  .track-tag.focus {
+    background: rgba(22,163,74,0.08);
+    color: var(--green);
+    border: 1px solid rgba(22,163,74,0.2);
+  }
+
+  /* SPOTIFY PARTNERSHIP */
+  .partnership-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .partnership-col {
+    background: var(--bg);
+    padding: 40px 48px;
+  }
+
+  .partnership-col-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .partnership-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .partnership-item:last-child { border-bottom: none; }
+
+  .partnership-item::before {
+    content: '·';
+    color: var(--accent);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .timeline-strip { padding: 24px 16px; }
+    .tracklist-grid { margin: 0 24px 32px; }
+    .partnership-grid { grid-template-columns: 1fr; }
+    .partnership-col { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">RVFV · Éxitos España</div>
+  <ul class="nav-links">
+    <li><a href="#tikitaka">TikiTaka</a></li>
+    <li><a href="#tenias">Tenías Razón</a></li>
+    <li><a href="#album">Álbum</a></li>
+    <li><a href="#focus">Focus Track</a></li>
+    <li><a href="#fase2">Fase 2</a></li>
+    <li><a href="#tiktok">TikTok</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#activaciones">Activaciones</a></li>
+    <li><a href="#spotify-partner">Spotify</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-label">Campaña Completa · RVFV</div>
+  <h1>Éxitos <em>España</em><br>· RVFV ·</h1>
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <span class="hero-stat-label">Lanzamiento Álbum</span>
+      <span class="hero-stat-value">18 Junio · 21:00</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Primer Single</span>
+      <span class="hero-stat-value">TikiTaka · 25 Mayo</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Segundo Single</span>
+      <span class="hero-stat-value">Tenías Razón · 4 Junio</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Fase 2</span>
+      <span class="hero-stat-value">23–25 Junio</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-strip">
+  <div class="progress-item">
+    <span class="progress-label">Progreso total</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="main-bar" style="width:0%"></div></div>
+  </div>
+  <div class="progress-num" id="main-num">0 / 0 completadas</div>
+  <div style="margin-left:auto; display:flex; gap:16px; align-items:center;">
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--green);">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--green);"></div> Aprobada
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--yellow);">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--yellow);"></div> En aprobación
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--red);">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--red);"></div> Rechazada
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></div> Completada
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 1: TIKITAKA ============ -->
+<section id="tikitaka">
+  <div class="section-header">
+    <div>
+      <div class="section-num">01 · PRIMER SINGLE</div>
+      <div class="section-title">TikiTaka</div>
+    </div>
+    <div class="section-date">Desde el 25 de Mayo</div>
+  </div>
+  <div class="cards-grid">
+    <div class="card" id="card-tt-google">
+      <div class="status-badge pending" id="badge-tt-google">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon google">G</div>
+        <span class="platform-name">Google Ads</span>
+      </div>
+      <div class="card-title">Campaña TikiTaka · 10 días</div>
+      <div class="card-detail">
+        Desde el lunes 25 de mayo · Duración 10 días.
+      </div>
+      <div class="territories">
+        <span class="territory">🇪🇸 450€ España</span>
+        <span class="territory">🇲🇽 200€ México</span>
+        <span class="territory">🇨🇴🇦🇷 200€ Colombia + Argentina</span>
+      </div>
+      <div class="card-budget">850€</div>
+      <div class="card-budget-label">total</div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-tt-google')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-tt-google')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-tt-google')">
+          ✕ Rechazada
+        </button>
+      </div>
+      </div>
+        </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: TENÍAS RAZÓN ============ -->
+<section id="tenias">
+  <div class="section-header">
+    <div>
+      <div class="section-num">02 · SEGUNDO SINGLE</div>
+      <div class="section-title">Tenías Razón</div>
+    </div>
+    <div class="section-date">4 Junio · 21:00</div>
+  </div>
+
+  <div class="nota">
+    <strong>Nota:</strong> En las primeras 24 horas y hasta que se apruebe la campaña de Google Ads, destinar <strong>150€</strong> iniciales para arrancar visibilidad desde el lanzamiento.
+  </div>
+
+  <div class="cards-grid">
+    <div class="card" id="card-tr-inicio">
+      <div class="status-badge pending" id="badge-tr-inicio">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon youtube">YT</div>
+        <span class="platform-name">YouTube · Inicio</span>
+      </div>
+      <div class="card-title">Lanzamiento 0–24h</div>
+      <div class="card-detail">
+        Activar inmediatamente al lanzamiento, antes de que Google Ads esté aprobada.
+      </div>
+      <div class="card-budget">150€</div>
+      <div class="card-budget-label">inversión inicial</div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-tr-inicio')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-tr-inicio')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-tr-inicio')">
+          ✕ Rechazada
+        </button>
+      </div>
+      </div>
+        </div>
+    </div>
+
+    <div class="card" id="card-tr-google">
+      <div class="status-badge pending" id="badge-tr-google">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon google">G</div>
+        <span class="platform-name">Google Ads + Instagram · Tenías Razón</span>
+      </div>
+      <div class="card-title">Campaña 15 días · Arranca 48h tras lanzamiento</div>
+      <div class="territories" style="margin-bottom:8px;">
+        <span class="territory">🇪🇸 España</span>
+        <span class="territory">🇲🇽 México</span>
+        <span class="territory">📸 Instagram → YouTube</span>
+        <span class="territory">1.100€ total</span>
+      </div>
+      <div class="card-actions" style="margin-bottom:28px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-tr-google')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-tr-google')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-tr-google')">
+          ✕ Rechazada
+        </button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+
+        <!-- TRAMO 1: 48h primeras -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:20px;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Previo · 0–48h</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Espera orgánica</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="territory" style="color:var(--yellow);border-color:rgba(217,119,6,0.3);">⏳ Sin pauta</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Single lanzado el 4 Junio a las 21:00</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña Google Ads preparada y en cola</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña Instagram preparada y en cola</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Activación programada para 6 Junio 21:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAMO 2: Google Ads 15 días -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:20px;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Google Ads · 15 días</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Desde 48h · 800€</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="territory">🇪🇸 España</span>
+            <span class="territory">🇲🇽 México</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña activada a las 48h del lanzamiento</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Segmentación España configurada</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Segmentación México configurada</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Anuncio aprobado y activo</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión de métricas a mitad de campaña</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña pausada al día 15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAMO 3: Instagram -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:20px;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Instagram · 15 días</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Desde 48h · 200€</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="territory">100€ → redirige a YouTube</span>
+            <span class="territory">100€ adicionales</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña Instagram activada a las 48h</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Anuncio con enlace directo a YouTube configurado (100€)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña adicional Instagram configurada (100€)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Creatividades aprobadas para ambas campañas</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión CTR y conversiones a YouTube</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña pausada al día 15</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: ÁLBUM ============ -->
+<section id="album">
+  <div class="section-header">
+    <div>
+      <div class="section-num">03 · LANZAMIENTO ÁLBUM</div>
+      <div class="section-title">Éxitos España</div>
+    </div>
+    <div class="section-date">18 Junio · 21:00</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card" id="card-alb-dist" style="grid-column: 1 / -1; background: var(--surface2); border-left: 3px solid var(--red);">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;">Distribución del Álbum</div>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;border-radius:2px;background:rgba(220,38,38,0.08);color:var(--red);border:1px solid rgba(220,38,38,0.2);">⚑ antes del 5 Junio</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Álbum subido al distribuidor (todas las plataformas)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Todos los ISRCs registrados (14 tracks)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Metadata completa para cada track</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Artwork del álbum aprobado (3000×3000px mínimo)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Orden de tracks confirmado y locked</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Fecha de lanzamiento configurada: 18 Junio 21:00</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Preventas / pre-saves activados</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Pitching editorial Spotify enviado</span>
+            </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-alb-spotify-es">
+      <div class="status-badge pending" id="badge-alb-spotify-es">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon spotify">S</div>
+        <span class="platform-name">Spotify España</span>
+      </div>
+      <div class="card-title">Marquee + MHB · España</div>
+      <div class="territories" style="margin-bottom:8px;"><span class="territory">🇪🇸 España</span><span class="territory" style="color:var(--yellow);border-color:rgba(251,191,36,0.3);">⚠ En duda</span></div>
+      <div class="card-budget">4.000–5.000€</div>
+      <div class="card-budget-label" style="margin-bottom:20px;">estimado · 7–10 días</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-alb-spotify-es')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-alb-spotify-es')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-alb-spotify-es')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;flex-shrink:0;"></span> Campaña</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Marquee solicitado en Spotify for Artists</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">MHB configurado</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Presupuesto aprobado y asignado</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña activa confirmada</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión de métricas a los 3 días</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña finalizada y resultados revisados</span>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-alb-spotify-it">
+      <div class="status-badge pending" id="badge-alb-spotify-it">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon spotify">S</div>
+        <span class="platform-name">Spotify Italia</span>
+      </div>
+      <div class="card-title">Marquee + MHB · Italia</div>
+      <div class="territories" style="margin-bottom:8px;"><span class="territory">🇮🇹 Italia</span><span class="territory" style="color:var(--yellow);border-color:rgba(251,191,36,0.3);">⚠ En duda</span></div>
+      <div class="card-budget">1.000–2.000€</div>
+      <div class="card-budget-label" style="margin-bottom:20px;">estimado · 7–10 días</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-alb-spotify-it')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-alb-spotify-it')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-alb-spotify-it')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;flex-shrink:0;"></span> Campaña</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Marquee solicitado para territorio Italia</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">MHB configurado para Italia</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Presupuesto aprobado y asignado</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña activa confirmada</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión de métricas a los 3 días</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña finalizada y resultados revisados</span>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-alb-yt">
+      <div class="status-badge pending" id="badge-alb-yt">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon youtube">YT</div>
+        <span class="platform-name">YouTube · 10 Videos</span>
+      </div>
+      <div class="card-title">Campaña Álbum Completo</div>
+      <div class="territories" style="margin-bottom:8px;"><span class="territory">~500€/video</span><span class="territory">5–10 días</span></div>
+      <div class="card-budget">~5.000€</div>
+      <div class="card-budget-label" style="margin-bottom:20px;">total 10 videos</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-alb-yt')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-alb-yt')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-alb-yt')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;flex-shrink:0;"></span> Campaña</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Presupuesto inicial ~50€/video activado</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campañas Google Ads creadas para los 10 vídeos</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Vídeos prioritarios identificados (más presupuesto)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión de rendimiento a las 24h</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Redistribución de presupuesto según resultados</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña pausada al finalizar</span>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-alb-meta">
+      <div class="status-badge pending" id="badge-alb-meta">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon meta">M</div>
+        <span class="platform-name">Meta · Instagram Stories</span>
+      </div>
+      <div class="card-title">Campaña Stories Álbum</div>
+      <div class="territories" style="margin-bottom:8px;"><span class="territory">🇪🇸 España</span><span class="territory">7–10 días</span></div>
+      <div class="card-budget">1.000€</div>
+      <div class="card-budget-label" style="margin-bottom:20px;">total campaña</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-alb-meta')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-alb-meta')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-alb-meta')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;flex-shrink:0;"></span> Campaña</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Días 1–3: portada + canción X activa</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Días 4–6: videoclip + canción X activa</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Días 7–10: video + canción Z activa</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Segmentación configurada (¿solo seguidores RVFV?)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Revisión de CTR tras cada tramo</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="dist-item-text">Campaña finalizada y métricas revisadas</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="nota">
+    <strong>Objetivo:</strong> Elevar la imagen del artista los primeros días del lanzamiento para que ningún video arranque con pocas visualizaciones. Es crítico cumplir con los tiempos y las cantidades establecidas.
+  </div>
+</section>
+
+<!-- ============ SECTION 4: FOCUS TRACK ============ -->
+<section id="focus">
+  <div class="section-header">
+    <div>
+      <div class="section-num">04 · FOCUS TRACK</div>
+      <div class="section-title">Corrupta</div>
+    </div>
+    <div class="section-date">7 días · Desde el 18 Junio</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card" id="card-corr-spot">
+      <div class="status-badge pending" id="badge-corr-spot">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon spotify">S</div>
+        <span class="platform-name">Spotify · Playlisting</span>
+      </div>
+      <div class="card-title">Novedades Editoriales</div>
+      <div class="card-detail">
+        Pitching a playlists de novedades en todos los territorios objetivo.
+      </div>
+      <div class="territories">
+        <span class="territory">🇪🇸 España</span>
+        <span class="territory">🇮🇹 Italia</span>
+        <span class="territory">🇲🇽 México</span>
+        <span class="territory">🇨🇱 Chile</span>
+        <span class="territory">🇨🇴 Colombia</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-corr-spot')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-corr-spot')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-corr-spot')">
+          ✕ Rechazada
+        </button>
+      </div>
+        <div class="dist-checklist">
+          <div class="dist-checklist-title">
+            <span></span> Distribución 
+          </div>
+          <div class="dist-items">
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box">
+                <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                  <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="dist-item-text">"Corrupta" subida como single independiente</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box">
+                <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                  <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="dist-item-text">ISRC registrado</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box">
+                <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                  <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="dist-item-text">Pitching a playlists editoriales enviado (Spotify for Artists)</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box">
+                <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                  <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="dist-item-text">Videoclip subido a YouTube con metadata completa</span>
+            </div>
+            <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+              <div class="dist-check-box">
+                <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+                  <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="dist-item-text">Thumbnail del vídeo aprobado</span>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="card" id="card-corr-yt">
+      <div class="status-badge pending" id="badge-corr-yt">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon youtube">YT</div>
+        <span class="platform-name">YouTube · Google Ads</span>
+      </div>
+      <div class="card-title">Campaña Internacional Corrupta</div>
+      <div class="card-detail">
+        Pauta en cuatro territorios simultáneos durante 7 días.
+      </div>
+      <div class="territories">
+        <span class="territory">🇮🇹 300€ Italia</span>
+        <span class="territory">🇲🇽 300€ México</span>
+        <span class="territory">🇨🇱 300€ Chile</span>
+        <span class="territory">🇨🇴 300€ Colombia</span>
+      </div>
+      <div class="card-budget">1.200€</div>
+      <div class="card-budget-label">total</div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-corr-yt')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-corr-yt')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-corr-yt')">
+          ✕ Rechazada
+        </button>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: FASE 2 ============ -->
+<section id="fase2">
+  <div class="section-header">
+    <div>
+      <div class="section-num">05 · SEGUNDA FASE</div>
+      <div class="section-title">Expansión<br>Internacional</div>
+    </div>
+    <div class="section-date">A partir del 23–25 Junio</div>
+  </div>
+
+  <div class="nota">
+    Comenzamos pasada una semana del lanzamiento. Si una canción tiene aceptación orgánica superior, pasa a ser prioridad. Se trabajarán las 3 canciones de forma simultánea.
+  </div>
+
+  <div class="phase-divider">
+    <div class="phase-tag">Confirmada</div>
+    <div>
+      <div class="phase-title">Mujer Mala · Sonido electrónico → Europa</div>
+      <div class="phase-desc">Ataque europeo por el sonido electrónico</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card" id="card-mm-yt">
+      <div class="status-badge pending" id="badge-mm-yt">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon youtube">YT</div>
+        <span class="platform-name">YouTube Internacional</span>
+      </div>
+      <div class="card-title">Mujer Mala · 7 días</div>
+      <div class="card-detail">
+        Campaña Google Ads en tres territorios europeos simultáneos.
+      </div>
+      <div class="territories">
+        <span class="territory">🇮🇹 500€ Italia</span>
+        <span class="territory">🇩🇪 500€ Alemania</span>
+        <span class="territory">🇷🇴 500€ Rumanía</span>
+      </div>
+      <div class="card-budget">1.500€</div>
+      <div class="card-budget-label">total</div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-mm-yt')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-mm-yt')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-mm-yt')">
+          ✕ Rechazada
+        </button>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="phase-divider">
+    <div class="phase-tag" style="color:var(--yellow);background:rgba(251,191,36,0.1);border-color:rgba(251,191,36,0.2);">Revisar Letra</div>
+    <div>
+      <div class="phase-title">Fina · Reggaeton → Latam</div>
+      <div class="phase-desc">Revisar palabras malsonantes · Plan B si hay conflicto de censura</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card" id="card-fina-yt">
+      <div class="status-badge pending" id="badge-fina-yt">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon youtube">YT</div>
+        <span class="platform-name">YouTube Internacional</span>
+      </div>
+      <div class="card-title">Fina · 7 días</div>
+      <div class="card-detail">
+        Campaña Google Ads en Latam. Sonido reggaeton antiguo con estribillo claro y marcado. <span style="color:var(--yellow);">⚠ Pendiente revisión de letra (censura).</span>
+      </div>
+      <div class="territories">
+        <span class="territory">🇨🇱 500€ Chile</span>
+        <span class="territory">🇲🇽 500€ México</span>
+        <span class="territory">🇨🇴 500€ Colombia</span>
+      </div>
+      <div class="card-budget">1.500€</div>
+      <div class="card-budget-label">total</div>
+      <div class="card-actions">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-fina-yt')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-fina-yt')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-fina-yt')">
+          ✕ Rechazada
+        </button>
+      </div>
+      </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="phase-divider">
+    <div class="phase-tag" style="color:var(--accent3);background:rgba(41,128,185,0.1);border-color:rgba(41,128,185,0.2);">A definir</div>
+    <div>
+      <div class="phase-title">Tercera canción · Orgánico</div>
+      <div class="phase-desc">Se decide según aceptación del público en la primera semana</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: TIKTOK ============ -->
+<section id="tiktok">
+  <div class="section-header">
+    <div>
+      <div class="section-num">06 · TIKTOK</div>
+      <div class="section-title">Estrategia<br>de Sonidos</div>
+    </div>
+    <div class="section-date">Continuo</div>
+  </div>
+
+  <div class="tiktok-box">
+    <div class="tiktok-content">
+      <div class="tiktok-block">
+        <div class="tiktok-block-title">Estrategia</div>
+        <p>TikTok es la plataforma más importante para viralización. Rvfv la trabaja muy bien.</p>
+        <br>
+        <p>Antes del lanzamiento se trabajan los sonidos de los adelantos. Desde el 26 de mayo disponemos del audio de "Tenías Razón" — 8 días completos antes del álbum.</p>
+        <br>
+        <p>Post-lanzamiento: focar en el focus track. A partir de la primera semana, los <strong style="color:var(--text);">2 audios con más creaciones</strong> se atacan con influencers y presupuesto considerable.</p>
+      </div>
+
+      <div class="tiktok-block">
+        <div class="tiktok-block-title">Checklist de acciones</div>
+        <div class="tiktok-check">
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Subir audio "TikiTaka" a TikTok</span>
+          </div>
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Subir audio "Tenías Razón" (disponible 26 mayo)</span>
+          </div>
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Activar sonido de "Corrupta" al lanzamiento</span>
+          </div>
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Monitorizar audios más virales (semana 1)</span>
+          </div>
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Seleccionar top 2 audios para campaña influencers</span>
+          </div>
+          <div class="tiktok-item" onclick="toggleTikTok(this)">
+            <div class="tiktok-item-check">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L4 7L9 1" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="tiktok-item-label">Lanzar campaña de influencers en los 2 audios elegidos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <div class="section-header">
+    <div>
+      <div class="section-num">07 · CALENDARIO</div>
+      <div class="section-title">Timeline</div>
+    </div>
+  </div>
+  <div class="timeline-strip">
+    <div class="timeline-item">
+      <div class="timeline-dot active"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">14 Mayo</div>
+        <div class="timeline-label">1º Adelanto<br><strong style="color:var(--text);">TikiTaka</strong></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot active"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">4 Junio</div>
+        <div class="timeline-label">2º Adelanto<br><strong style="color:var(--text);">Tenías Razón</strong></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">8–9 Junio</div>
+        <div class="timeline-label">Proyección Láser<br><strong style="color:var(--text);">Alcazaba de Almería</strong></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">17 Junio</div>
+        <div class="timeline-label">Listening Party<br><strong style="color:var(--text);">Fans · Spotify HQ</strong></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">18 Junio · 19:00</div>
+        <div class="timeline-label">Listening Party<br><strong style="color:var(--text);">Friends & Family</strong></div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">18 Junio · 21:00</div>
+        <div class="timeline-label">🚀 <strong style="color:var(--text);">Lanzamiento Álbum</strong><br>Éxitos España</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-date">20 Junio</div>
+        <div class="timeline-label">Inicio<br><strong style="color:var(--text);">Gira de Verano</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACKLIST -->
+  <div style="padding: 0 48px 24px;">
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Tracklist · 12 canciones</div>
+  </div>
+  <div class="tracklist-grid">
+    <div class="track-item">
+      <span class="track-num">01</span>
+      <span class="track-name">Un Saludo</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">02</span>
+      <span class="track-name">Corrupta</span>
+      <span class="track-tag focus">Focus</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">03</span>
+      <span class="track-name">Roto</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">04</span>
+      <span class="track-name">Tenías Razón</span>
+      <span class="track-tag adelanto">Adelanto</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">05</span>
+      <span class="track-name">Mujer Mala</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">06</span>
+      <span class="track-name">Fina</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">07</span>
+      <span class="track-name">Jevo</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">08</span>
+      <span class="track-name">Vámonos</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">09</span>
+      <span class="track-name">Juguete Sexual</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">10</span>
+      <span class="track-name">TikiTaka</span>
+      <span class="track-tag adelanto">Adelanto</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">11</span>
+      <span class="track-name">Pa La Calle</span>
+    </div>
+    <div class="track-item">
+      <span class="track-num">12</span>
+      <span class="track-name">La Salsa del Tiburón</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVACIONES ============ -->
+<section id="activaciones">
+  <div class="section-header">
+    <div>
+      <div class="section-num">08 · ACTIVACIONES</div>
+      <div class="section-title">Proyección Láser<br>& Listening Party</div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- PROYECCIÓN LÁSER -->
+    <div class="card" id="card-laser">
+      <div class="status-badge pending" id="badge-laser">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon" style="background:rgba(56,189,248,0.1);color:#38bdf8;font-size:16px;">⚡</div>
+        <span class="platform-name">Proyección Láser · Activación</span>
+      </div>
+      <div class="card-title">Alcazaba de Almería</div>
+      <div class="card-detail" style="margin-bottom:16px;">
+        8 Junio a las 20:00h — Proyección gigante de láseres activando una cuenta atrás de 24h. El significado permanece en secreto hasta el último momento. Apoyado por medios locales y Ayuntamiento de Almería.<br><br>
+        9 Junio — RVFV convoca a seguidores en la Alcazaba para el desenlace en directo, con streamers. Retransmisión simultánea en YouTube, Instagram y TikTok.<br><br>
+        10 Junio — La proyección continúa mostrando nombre, fecha y portada del álbum.
+      </div>
+      <div class="territories" style="margin-bottom:16px;">
+        <span class="territory">📍 Alcazaba de Almería</span>
+        <span class="territory">8–10 Junio</span>
+        <span class="territory">🎯 Impacto nacional</span>
+      </div>
+      <div class="card-actions" style="margin-bottom:24px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-laser')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-laser')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-laser')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Producción (antes del 8 Junio)</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Equipo técnico de proyección contratado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Permiso del Ayuntamiento de Almería confirmado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Contenido de la proyección diseñado y aprobado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Coordinación con medios locales</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Streamers confirmados para el 9 de Junio</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Retransmisión YouTube/Instagram/TikTok preparada</span>
+              </div>
+          </div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Ejecución en directo</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">8 Junio 20:00h: proyección activada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Cuenta atrás activa y visible</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Comunicación en RRSS del artista</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">9 Junio: convocatoria fans publicada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">9 Junio: evento en directo retransmitido</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">10 Junio: portada y fecha del álbum proyectadas</span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTENING PARTY FANS -->
+    <div class="card" id="card-listen-fans">
+      <div class="status-badge pending" id="badge-listen-fans">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon spotify">S</div>
+        <span class="platform-name">Listening Party · Fans</span>
+      </div>
+      <div class="card-title">Escucha Exclusiva · Spotify HQ</div>
+      <div class="card-detail">
+        17 Junio — TBC hora. Escucha exclusiva con fans y RVFV en las oficinas de Spotify. La convocatoria se hace con los usuarios que hayan activado el pre-save de la cuenta atrás de Spotify.
+      </div>
+      <div class="territories" style="margin-bottom:16px;">
+        <span class="territory">📍 Oficinas Spotify</span>
+        <span class="territory">17 Junio · TBC</span>
+      </div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-listen-fans')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-listen-fans')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-listen-fans')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Checklist</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Fecha y hora confirmadas con Spotify</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Pre-save cuenta atrás de Spotify activo</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Lista de fans invitados (vía pre-save) cerrada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Logística del evento en oficinas coordinada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Comunicación a fans publicada</span>
+              </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTENING PARTY F&F -->
+    <div class="card" id="card-listen-ff">
+      <div class="status-badge pending" id="badge-listen-ff">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon" style="background:rgba(107,92,69,0.1);color:var(--accent);font-size:16px;">★</div>
+        <span class="platform-name">Listening Party · Friends & Family</span>
+      </div>
+      <div class="card-title">Evento Privado · 18 Junio 19:00</div>
+      <div class="card-detail">
+        Presentación del álbum para plataformas, artistas, amigos, medios, etc. Dos horas antes del lanzamiento oficial.
+      </div>
+      <div class="territories" style="margin-bottom:16px;">
+        <span class="territory">18 Junio · 19:00</span>
+        <span class="territory">🎤 Privado</span>
+      </div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-listen-ff')">
+          <span class="btn-icon">◎</span> Aprobación
+        </button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-listen-ff')">
+          ✓ Completada
+        </button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-listen-ff')">
+          ✕ Rechazada
+        </button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Checklist</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Venue confirmado y reservado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Lista de invitados cerrada (plataformas, artistas, medios)</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Invitaciones enviadas</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Producción del evento lista (sonido, visual)</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Catering y logística confirmados</span>
+              </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ESTRATEGIA ============ -->
+<section id="estrategia">
+  <div class="section-header">
+    <div>
+      <div class="section-num">09 · ESTRATEGIA</div>
+      <div class="section-title">PR, OOH &<br>Social Media</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card" id="card-pr">
+      <div class="status-badge pending" id="badge-pr">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon" style="background:rgba(107,92,69,0.1);color:var(--accent);">PR</div>
+        <span class="platform-name">PR & Prensa</span>
+      </div>
+      <div class="card-title">Campaña de Medios</div>
+      <div class="card-detail">Medios digitales, tradicionales y de nicho.</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-pr')"><span class="btn-icon">◎</span> Aprobación</button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-pr')">✓ Completada</button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-pr')">✕ Rechazada</button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Checklist</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Lista de medios digitales objetivo identificada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Nota de prensa redactada y aprobada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Medios tradicionales contactados</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Medios de nicho contactados</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Entrevistas programadas</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Cobertura publicada y monitoreada</span>
+              </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-ooh">
+      <div class="status-badge pending" id="badge-ooh">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon" style="background:rgba(56,189,248,0.1);color:#38bdf8;">OOH</div>
+        <span class="platform-name">OOH · Exterior</span>
+      </div>
+      <div class="card-title">Campaña Geolocalizada</div>
+      <div class="card-detail">Campaña OOH geolocalizada en Madrid y Barcelona.</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-ooh')"><span class="btn-icon">◎</span> Aprobación</button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-ooh')">✓ Completada</button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-ooh')">✕ Rechazada</button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Checklist</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Ubicaciones Madrid seleccionadas y reservadas</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Ubicaciones Barcelona seleccionadas y reservadas</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Creatividades aprobadas y en formato correcto</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Instalación confirmada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Fechas de campaña acordadas</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Registro fotográfico de las instalaciones</span>
+              </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-socialmedia">
+      <div class="status-badge pending" id="badge-socialmedia">Pendiente</div>
+      <div class="card-platform">
+        <div class="platform-icon meta">M</div>
+        <span class="platform-name">Social Media</span>
+      </div>
+      <div class="card-title">Ads + Creadores TikTok</div>
+      <div class="card-detail">Campaña Ads general + campaña de creadores en TikTok.</div>
+      <div class="card-actions" style="margin-bottom:20px;">
+        <button class="btn btn-approve" onclick="toggleApprove(this,'badge-socialmedia')"><span class="btn-icon">◎</span> Aprobación</button>
+        <button class="btn btn-done" onclick="toggleDone(this,'badge-socialmedia')">✓ Completada</button>
+        <button class="btn btn-reject" onclick="toggleReject(this,'badge-socialmedia')">✕ Rechazada</button>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Checklist</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Campaña Ads configurada y activa</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Lista de creadores TikTok identificada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Briefing enviado a creadores</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Contenido de creadores aprobado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Publicaciones monitoreadas</span>
+              </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SPOTIFY PARTNERSHIP ============ -->
+<section id="spotify-partner">
+  <div class="section-header">
+    <div>
+      <div class="section-num">10 · PARTNERSHIP</div>
+      <div class="section-title">Propuesta<br>Spotify</div>
+    </div>
+    <div class="section-date">En negociación</div>
+  </div>
+  <div class="partnership-grid">
+    <div class="partnership-col">
+      <div class="partnership-col-title">Artista aporta</div>
+      <div class="partnership-item">Clips exclusivos</div>
+      <div class="partnership-item">ID</div>
+      <div class="partnership-item">Fotos exclusivas</div>
+      <div class="partnership-item">Campaña catálogo con playlist personalizada</div>
+      <div class="partnership-item">Countdown con fecha y portada</div>
+      <div class="partnership-item">Actualización This Is</div>
+      <div class="partnership-item">Campaña Marquee</div>
+    </div>
+    <div class="partnership-col" style="background:var(--surface2);">
+      <div class="partnership-col-title">Spotify aporta</div>
+      <div class="partnership-item">Apoyo editorial</div>
+      <div class="partnership-item">Apoyo en redes</div>
+      <div class="partnership-item">Escucha exclusiva con fans en oficinas</div>
+      <div class="partnership-item">Destacados on platform: HPTO y MHB</div>
+      <div class="partnership-item">Push notifications</div>
+      <div class="partnership-item">Billboard NYC y/o Miami</div>
+      <div class="partnership-item">FC Barcelona LED Board</div>
+    </div>
+  </div>
+  <div style="padding:24px 48px;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.5;display:inline-block;"></span> Estado del partnership</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Propuesta enviada a Spotify</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Reunión con equipo Spotify celebrada</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Acuerdo de clips/fotos exclusivos confirmado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Marquee aprobado y configurado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">HPTO y MHB confirmados</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Billboard NYC / Miami confirmado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">FC Barcelona LED Board confirmado</span>
+              </div>
+              <div class="dist-item" onclick="this.classList.toggle('checked');updateProgress()">
+                <div class="dist-check-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="dist-item-text">Listening Party fans · fecha y logística cerrada</span>
+              </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">RVFV</div>
+  <div class="footer-meta">Campaña Éxitos España · 2025</div>
+</footer>
+
+<script>
+  // State stored in memory
+  const state = {};
+
+  function getBadgeEl(badgeId) {
+    return document.getElementById(badgeId);
+  }
+
+  function clearBtns(btn) {
+    const card = btn.closest('.card');
+    card.querySelectorAll('.btn-approve').forEach(b => {
+      b.classList.remove('active','rejected');
+      b.innerHTML = '<span class="btn-icon">◎</span> Aprobación';
+    });
+    card.querySelectorAll('.btn-done').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.btn-reject').forEach(b => b.classList.remove('active'));
+  }
+
+  function toggleApprove(btn, badgeId) {
+    const badge = getBadgeEl(badgeId);
+    const key = badgeId + '-approve';
+    
+    if (state[key] === 'approved') {
+      state[key] = null;
+      btn.classList.remove('active');
+      btn.innerHTML = '<span>◎</span> Aprobación';
+      badge.textContent = 'Pendiente';
+      badge.className = 'status-badge pending';
+    } else {
+      clearBtns(btn);
+      state[key] = 'approved';
+      btn.classList.add('active');
+      btn.innerHTML = '✓ Aprobada';
+      badge.textContent = 'Aprobada';
+      badge.className = 'status-badge approved';
+    }
+    updateProgress();
+  }
+
+  function toggleReject(btn, badgeId) {
+    const badge = getBadgeEl(badgeId);
+    const key = badgeId + '-reject';
+    
+    if (state[key] === 'rejected') {
+      state[key] = null;
+      btn.classList.remove('active');
+      badge.textContent = 'Pendiente';
+      badge.className = 'status-badge pending';
+    } else {
+      clearBtns(btn);
+      state[key] = 'rejected';
+      // Re-style approve btn as rejected
+      const card = btn.closest('.card');
+      const approvBtn = card.querySelector('.btn-approve');
+      approvBtn.classList.add('rejected');
+      approvBtn.innerHTML = '✕ Rechazada';
+      badge.textContent = 'Rechazada';
+      badge.className = 'status-badge rejected';
+    }
+    updateProgress();
+  }
+
+  function toggleDone(btn, badgeId) {
+    const badge = getBadgeEl(badgeId);
+    const key = badgeId + '-done';
+    
+    if (state[key] === 'done') {
+      state[key] = null;
+      btn.classList.remove('active');
+      if (badge.textContent === 'Completada') {
+        badge.textContent = 'Pendiente';
+        badge.className = 'status-badge pending';
+      }
+    } else {
+      state[key] = 'done';
+      btn.classList.add('active');
+      badge.textContent = 'Completada';
+      badge.className = 'status-badge done';
+    }
+    updateProgress();
+  }
+
+  function toggleTikTok(item) {
+    item.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const allBadges = document.querySelectorAll('.status-badge');
+    const tiktokItems = document.querySelectorAll('.tiktok-item');
+    
+    let total = allBadges.length + tiktokItems.length;
+    let done = 0;
+    
+    allBadges.forEach(b => {
+      if (b.textContent === 'Completada' || b.textContent === 'Rechazada') done++;
+    });
+    
+    tiktokItems.forEach(it => {
+      if (it.classList.contains('done')) done++;
+    });
+
+    const distItems = document.querySelectorAll('.dist-item');
+    distItems.forEach(it => {
+      total++;
+      if (it.classList.contains('checked')) done++;
+    });
+
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('main-bar').style.width = pct + '%';
+    document.getElementById('main-num').textContent = done + ' / ' + total + ' completadas';
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
+
